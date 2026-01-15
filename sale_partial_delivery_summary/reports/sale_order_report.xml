@@ -1,0 +1,57 @@
+<odoo>
+
+    <template id="report_saleorder_delivery_summary"
+              inherit_id="sale.report_saleorder_document">
+
+        <xpath expr="//div[@class='page']" position="inside">
+
+            <!-- Delivery Summary Section -->
+            <t t-if="doc">
+                <div style="margin-top:30px;">
+
+                    <h4>Delivery Summary</h4>
+
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th class="text-end">Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Total Ordered Items</td>
+                                <td class="text-end">
+                                    <t t-esc="sum(doc.order_line.mapped('product_uom_qty'))"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Total Delivered Items</td>
+                                <td class="text-end">
+                                    <t t-esc="sum(doc.order_line.mapped('qty_delivered'))"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Pending Items</strong></td>
+                                <td class="text-end">
+                                    <strong>
+                                        <t t-esc="
+                                            sum(doc.order_line.mapped('product_uom_qty'))
+                                            - sum(doc.order_line.mapped('qty_delivered'))
+                                        "/>
+                                    </strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </t>
+
+        </xpath>
+
+    </template>
+
+</odoo>
